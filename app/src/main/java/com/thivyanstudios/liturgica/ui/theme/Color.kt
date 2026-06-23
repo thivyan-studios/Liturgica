@@ -35,6 +35,24 @@ val LightOnSurface = Color(0xFF1C1B1F)
 val LightSurfaceVariant = Color(0xFFE7E0EB)
 val LightOnSurfaceVariant = Color(0xFF49454F)
 
+// Light Theme specific Primary (deeper gold for accessibility)
+val GoldPrimaryLight = Color(0xFF725C00)
+val GoldOnPrimaryLight = Color(0xFFFFFFFF)
+val GoldPrimaryContainerLight = Color(0xFFFFE171)
+val GoldOnPrimaryContainerLight = Color(0xFF241A00)
+
+// Light Theme specific Secondary
+val VioletSecondaryLight = Color(0xFF6750A4)
+val VioletOnSecondaryLight = Color(0xFFFFFFFF)
+val VioletSecondaryContainerLight = Color(0xFFEADDFF)
+val VioletOnSecondaryContainerLight = Color(0xFF21005D)
+
+// Light Theme specific Tertiary
+val RedTertiaryLight = Color(0xFFBA1A1A)
+val RedOnTertiaryLight = Color(0xFFFFFFFF)
+val RedTertiaryContainerLight = Color(0xFFFFDAD6)
+val RedOnTertiaryContainerLight = Color(0xFF410002)
+
 // Direct Liturgical Constants for reference/usage
 val LiturgicalGreen = Color(0xFF2E7D32)
 val LiturgicalRose = Color(0xFFF06292)

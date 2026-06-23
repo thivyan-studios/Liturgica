@@ -52,7 +52,7 @@ fun RosaryScreen(onBack: () -> Unit) {
     val currentBead = beads[currentBeadIndex % beads.size]
 
     Scaffold(
-        containerColor = Color(0xFF1A1C1E) // Deep Charcoal background
+        containerColor = MaterialTheme.colorScheme.background
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -62,7 +62,7 @@ fun RosaryScreen(onBack: () -> Unit) {
             LiturgicaHeader(
                 title = stringResource(R.string.title_rosary),
                 onBackClick = onBack,
-                contentColor = Color(0xFFD4AF37)
+                contentColor = MaterialTheme.colorScheme.primary
             )
             
             Box(
@@ -86,8 +86,9 @@ fun RosaryScreen(onBack: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(180.dp),
-                color = Color.Black.copy(alpha = 0.9f),
-                shape = RoundedCornerShape(32.dp, 32.dp, 0.dp, 0.dp)
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.95f),
+                shape = RoundedCornerShape(32.dp, 32.dp, 0.dp, 0.dp),
+                tonalElevation = 8.dp
             ) {
                 Column(
                     modifier = Modifier
@@ -100,7 +101,7 @@ fun RosaryScreen(onBack: () -> Unit) {
                         Text(
                             text = currentBead.label.uppercase(),
                             style = MaterialTheme.typography.labelLarge,
-                            color = Color(0xFFD4AF37),
+                            color = MaterialTheme.colorScheme.primary,
                             letterSpacing = 2.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -111,7 +112,7 @@ fun RosaryScreen(onBack: () -> Unit) {
                                 fontSize = 18.sp,
                                 lineHeight = 26.sp
                             ),
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             fontWeight = FontWeight.Light,
                             maxLines = 3,
@@ -130,7 +131,7 @@ fun RosaryScreen(onBack: () -> Unit) {
                         ) {
                             Text(
                                 text = stringResource(R.string.action_previous),
-                                color = Color.White.copy(alpha = 0.5f),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                                 fontSize = 14.sp
                             )
                         }
@@ -138,17 +139,19 @@ fun RosaryScreen(onBack: () -> Unit) {
                         Text(
                             text = "${(currentBeadIndex % beads.size) + 1} / ${beads.size}",
                             style = MaterialTheme.typography.labelMedium,
-                            color = Color.White.copy(alpha = 0.3f)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
                         )
 
                         Button(
                             onClick = { currentBeadIndex++ },
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD4AF37)),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            ),
                             contentPadding = PaddingValues(horizontal = 24.dp, vertical = 8.dp)
                         ) {
                             Text(
                                 text = stringResource(R.string.action_next),
-                                color = Color.Black,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
                             )
@@ -177,17 +180,18 @@ fun RosaryView(
         val radiusY = heightPx * 0.26f
         
         // Background loop string with a "soft" glow effect
+        val stringColor = MaterialTheme.colorScheme.onBackground
         Canvas(modifier = Modifier.fillMaxSize()) {
             // Inner core string
             drawOval(
-                color = Color.White.copy(alpha = 0.25f),
+                color = stringColor.copy(alpha = 0.2f),
                 topLeft = Offset(center.x - radiusX, center.y - radiusY),
                 size = androidx.compose.ui.geometry.Size(radiusX * 2, radiusY * 2),
                 style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx())
             )
             // Outer glow for string
             drawOval(
-                color = Color.White.copy(alpha = 0.05f),
+                color = stringColor.copy(alpha = 0.05f),
                 topLeft = Offset(center.x - radiusX, center.y - radiusY),
                 size = androidx.compose.ui.geometry.Size(radiusX * 2, radiusY * 2),
                 style = androidx.compose.ui.graphics.drawscope.Stroke(width = 4.dp.toPx())
@@ -196,13 +200,13 @@ fun RosaryView(
             // Draw tail string
             val tailEnd = Offset(center.x, center.y + radiusY + 180.dp.toPx())
             drawLine(
-                color = Color.White.copy(alpha = 0.25f),
+                color = stringColor.copy(alpha = 0.2f),
                 start = Offset(center.x, center.y + radiusY),
                 end = tailEnd,
                 strokeWidth = 1.5.dp.toPx()
             )
             drawLine(
-                color = Color.White.copy(alpha = 0.05f),
+                color = stringColor.copy(alpha = 0.05f),
                 start = Offset(center.x, center.y + radiusY),
                 end = tailEnd,
                 strokeWidth = 4.dp.toPx()
@@ -283,10 +287,10 @@ fun BeadComponent(
     }
     
     val baseColor = when (bead.type) {
-        BeadType.CRUCIFIX -> Color(0xFFD4AF37)
-        BeadType.MEDAL -> Color(0xFFD4AF37)
-        BeadType.OUR_FATHER -> Color(0xFF546E7A) // Steel Blue/Grey
-        BeadType.HAIL_MARY -> Color(0xFF90A4AE) // Lighter Steel Blue
+        BeadType.CRUCIFIX -> Color(0xFFD4AF37) // Gold
+        BeadType.MEDAL -> Color(0xFFD4AF37)    // Gold
+        BeadType.OUR_FATHER -> Color(0xFF3E2723) // Deep Rosewood
+        BeadType.HAIL_MARY -> Color(0xFF6D4C41)   // Walnut
     }
 
     val shape = if (bead.type == BeadType.CRUCIFIX) RoundedCornerShape(4.dp) else CircleShape
@@ -294,19 +298,24 @@ fun BeadComponent(
     Box(
         modifier = modifier
             .size(size)
-            .shadow(if (isSelected) 16.dp else 4.dp, shape)
+            .shadow(
+                elevation = if (isSelected) 12.dp else 2.dp,
+                shape = shape,
+                ambientColor = Color.Black,
+                spotColor = Color.Black
+            )
             .graphicsLayer {
                 if (isSelected && bead.type != BeadType.CRUCIFIX) {
-                    scaleX = 1.3f
-                    scaleY = 1.3f
+                    scaleX = 1.35f
+                    scaleY = 1.35f
                 }
             }
             .background(
                 brush = Brush.radialGradient(
                     colors = if (isSelected) {
-                        listOf(Color(0xFFFFEE58), baseColor, Color(0xFF101214))
+                        listOf(Color(0xFFFFE082), baseColor, baseColor.copy(alpha = 0.9f))
                     } else {
-                        listOf(baseColor, baseColor.copy(alpha = 0.8f), Color(0xFF101214))
+                        listOf(baseColor.copy(alpha = 1.0f), baseColor.copy(alpha = 0.8f))
                     }
                 ),
                 shape = shape
@@ -315,7 +324,7 @@ fun BeadComponent(
         contentAlignment = Alignment.Center
     ) {
         if (bead.type == BeadType.CRUCIFIX) {
-            // Refined Latin Cross
+            // Refined Latin Cross - Dark Wood inlay effect
             Box(
                 modifier = Modifier.size(48.dp),
                 contentAlignment = Alignment.TopCenter
@@ -325,7 +334,7 @@ fun BeadComponent(
                     modifier = Modifier
                         .fillMaxHeight()
                         .width(5.dp)
-                        .background(Color(0xFF1A1C1E), RoundedCornerShape(2.5.dp))
+                        .background(Color(0xFF212121).copy(alpha = 0.7f), RoundedCornerShape(2.5.dp))
                 )
                 // Horizontal bar
                 Box(
@@ -333,14 +342,14 @@ fun BeadComponent(
                         .padding(top = 14.dp)
                         .fillMaxWidth(0.65f)
                         .height(5.dp)
-                        .background(Color(0xFF1A1C1E), RoundedCornerShape(2.5.dp))
+                        .background(Color(0xFF212121).copy(alpha = 0.7f), RoundedCornerShape(2.5.dp))
                 )
             }
         } else if (bead.type == BeadType.MEDAL) {
             Icon(
                 imageVector = Icons.Rounded.Favorite,
                 contentDescription = null,
-                tint = Color(0xFF1A1C1E),
+                tint = Color(0xFF212121).copy(alpha = 0.7f),
                 modifier = Modifier.size(18.dp)
             )
         }
