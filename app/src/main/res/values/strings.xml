@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">Liturgica</string>
+    <string name="title_dashboard">liturgica</string>
+    <string name="title_search">search</string>
+    <string name="title_rosary">rosary</string>
+    <string name="title_details">details</string>
+    <string name="title_starred">starred</string>
+
+    <string name="action_cancel">CANCEL</string>
+    <string name="action_previous">PREVIOUS</string>
+    <string name="action_next">NEXT</string>
+    <string name="action_add_ics">Add ICS URL</string>
+    <string name="action_save_sync">Save &amp; Sync</string>
+
+    <string name="label_next_event">NEXT EVENT</string>
+    <string name="label_path_ahead">PATH AHEAD</string>
+    <string name="label_holy_day">HOLY DAY</string>
+    <string name="label_holy_day_obligation">HOLY DAY OF OBLIGATION</string>
+    <string name="label_when">WHEN</string>
+    <string name="label_category">CATEGORY</string>
+    <string name="label_discipline">DISCIPLINE</string>
+    <string name="label_location">LOCATION</string>
+    <string name="label_description">DESCRIPTION</string>
+    <string name="label_missalette">MISSALETTE</string>
+    <string name="label_collect">COLLECT</string>
+
+    <string name="search_hint">Search events...</string>
+    <string name="empty_events">No events found</string>
+    <string name="event_not_found">Event not found</string>
+
+    <string name="welcome_title">Welcome to Liturgica</string>
+    <string name="welcome_message">Configure your Catholic Calendar ICS link to begin your journey through the liturgical year.</string>
+
+    <string name="dialog_ics_title">Calendar Configuration</string>
+    <string name="dialog_ics_message">Enter the ICS URL for your liturgical calendar.</string>
+    <string name="dialog_ics_label">ICS URL</string>
+    <string name="dialog_ics_placeholder">https://example.com/calendar.ics</string>
+
+    <!-- Rosary Strings -->
+    <string name="bead_crucifix">Crucifix</string>
+    <string name="bead_our_father">Our Father</string>
+    <string name="bead_hail_mary">Hail Mary</string>
+    <string name="bead_glory_be">Glory Be</string>
+    <string name="bead_medal">Medal</string>
+
+    <string name="prayer_creed">The Apostles\' Creed</string>
+    <string name="prayer_lords_prayer">The Lord\'s Prayer</string>
+    <string name="prayer_hail_mary_faith">First: For the Increase of Faith</string>
+    <string name="prayer_hail_mary_hope">Second: For the Increase of Hope</string>
+    <string name="prayer_hail_mary_charity">Third: For the Increase of Charity</string>
+    <string name="prayer_glory_be">Glory be to the Father...</string>
+    <string name="prayer_hail_holy_queen">Hail, Holy Queen</string>
+    <string name="prayer_hail_mary_standard">Hail Mary, full of grace...</string>
+
+    <string name="decade_label">Decade %1$d</string>
+    <string name="decade_bead_label">Decade %1$d - Bead %2$d</string>
+    <string name="empty_starred_title">No starred events</string>
+    <string name="empty_starred_message">Events you star will appear here for quick access.</string>
+    <string name="label_source">Source: %1$s</string>
+</resources>
