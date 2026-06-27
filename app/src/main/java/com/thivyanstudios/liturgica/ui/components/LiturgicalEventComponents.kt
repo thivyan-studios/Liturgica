@@ -207,7 +207,7 @@ fun CarouselCard(
         onClick = onClick,
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.elevatedCardColors(
-            containerColor = Color(0xFF1A1C1E)
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
         ),
         modifier = modifier
             .width(260.dp)
@@ -221,7 +221,7 @@ fun CarouselCard(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xFF1A1C1E))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
             )
 
             // Liturgical Season Stripe - Vertical on the right
@@ -248,7 +248,7 @@ fun CarouselCard(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    val cardContentColor = Color.White
+                    val cardContentColor = MaterialTheme.colorScheme.onSurfaceVariant
                     Column {
                         Text(
                             text = date.dayOfMonth.toString(),
@@ -285,7 +285,7 @@ fun CarouselCard(
                         text = event.summary,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
@@ -301,7 +301,7 @@ fun CarouselCard(
                         Icon(
                             imageVector = Icons.Rounded.MenuBook,
                             contentDescription = "Readings Available",
-                            tint = Color.White.copy(alpha = 0.4f),
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                             modifier = Modifier.size(16.dp)
                         )
                     }

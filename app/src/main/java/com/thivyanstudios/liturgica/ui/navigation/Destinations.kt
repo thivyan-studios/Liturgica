@@ -19,4 +19,7 @@ sealed interface Destination : NavKey {
 
     @Serializable
     data object Rosary : Destination
+
+    @Serializable
+    data object Settings : Destination
 }

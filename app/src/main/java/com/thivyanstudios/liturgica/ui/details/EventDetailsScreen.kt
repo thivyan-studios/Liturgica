@@ -67,7 +67,7 @@ fun EventDetailsScreen(
     }
 
     Scaffold(
-        containerColor = Color(0xFF1A1C1E) // Deep Charcoal background
+        containerColor = MaterialTheme.colorScheme.background
     ) { innerPadding ->
         if (isLoading) {
             Box(modifier = Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
@@ -78,7 +78,7 @@ fun EventDetailsScreen(
                 modifier = Modifier.fillMaxSize().padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
-                Text(stringResource(R.string.event_not_found), color = Color.White)
+                Text(stringResource(R.string.event_not_found), color = MaterialTheme.colorScheme.onBackground)
             }
         } else {
             val eventNonNull = event!!
@@ -127,7 +127,7 @@ fun EventDetailsScreen(
                             LiturgicaHeader(
                                 title = stringResource(R.string.title_details),
                                 onBackClick = onBack,
-                                contentColor = Color.White,
+                                contentColor = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.padding(0.dp)
                             )
 
@@ -138,7 +138,7 @@ fun EventDetailsScreen(
                                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Black,
-                                        color = Color.White
+                                        color = MaterialTheme.colorScheme.onError
                                     )
                                 }
                             }
@@ -181,11 +181,11 @@ fun EventDetailsScreen(
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 2.sp,
-                                    color = Color.White.copy(alpha = 0.6f)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                                 )
                                 Spacer(modifier = Modifier.height(16.dp))
                                 
-                                val textColor = Color.White.toArgb()
+                                val textColor = MaterialTheme.colorScheme.onSurface.toArgb()
                                 val linkColor = liturgicalColor.toArgb()
                                 AndroidView(
                                     factory = { context ->
@@ -213,7 +213,7 @@ fun EventDetailsScreen(
                         LiturgicaHeader(
                             title = stringResource(R.string.title_details),
                             onBackClick = onBack,
-                            contentColor = Color.White
+                            contentColor = MaterialTheme.colorScheme.onSurface
                         )
 
                         Column(
@@ -232,7 +232,7 @@ fun EventDetailsScreen(
                                         Icon(
                                             Icons.Rounded.NotificationImportant,
                                             contentDescription = null,
-                                            tint = Color.White,
+                                            tint = MaterialTheme.colorScheme.onError,
                                             modifier = Modifier.size(16.dp)
                                         )
                                         Spacer(modifier = Modifier.width(8.dp))
@@ -240,7 +240,7 @@ fun EventDetailsScreen(
                                             text = stringResource(R.string.label_holy_day_obligation),
                                             style = MaterialTheme.typography.labelLarge,
                                             fontWeight = FontWeight.Black,
-                                            color = Color.White
+                                            color = MaterialTheme.colorScheme.onError
                                         )
                                     }
                                 }
@@ -256,7 +256,7 @@ fun EventDetailsScreen(
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(24.dp),
-                                color = Color.White.copy(alpha = 0.05f)
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
                             ) {
                                 Column(
                                     modifier = Modifier.padding(20.dp),
@@ -317,10 +317,10 @@ fun EventDetailsScreen(
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         letterSpacing = 2.sp,
-                                        color = Color.White.copy(alpha = 0.6f)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                                     )
                                     
-                                    val textColor = Color.White.toArgb()
+                                    val textColor = MaterialTheme.colorScheme.onSurface.toArgb()
                                     val linkColor = liturgicalColor.toArgb()
 
                                     AndroidView(
@@ -365,7 +365,7 @@ fun MissaletteSection(missalette: MissaletteData, accentColor: Color) {
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             letterSpacing = 2.sp,
-            color = Color.White.copy(alpha = 0.6f)
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
         )
 
         if (!missalette.collect.isNullOrEmpty()) {
@@ -380,7 +380,7 @@ fun MissaletteSection(missalette: MissaletteData, accentColor: Color) {
         Text(
             text = stringResource(R.string.label_source, missalette.sourceUrl ?: ""),
             style = MaterialTheme.typography.labelSmall,
-            color = Color.White.copy(alpha = 0.3f),
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
             modifier = Modifier.padding(bottom = 16.dp)
         )
     }
@@ -392,7 +392,7 @@ fun MissaletteSection(missalette: MissaletteData, accentColor: Color) {
 @Composable
 fun ReadingCard(title: String, reference: String, text: String, accentColor: Color) {
     Surface(
-        color = Color.White.copy(alpha = 0.05f),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
         shape = RoundedCornerShape(24.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -412,7 +412,7 @@ fun ReadingCard(title: String, reference: String, text: String, accentColor: Col
                     text = reference,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White.copy(alpha = 0.5f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                 )
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -422,7 +422,7 @@ fun ReadingCard(title: String, reference: String, text: String, accentColor: Col
                     lineHeight = 28.sp,
                     letterSpacing = 0.5.sp
                 ),
-                color = Color.White.copy(alpha = 0.9f)
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f)
             )
         }
     }
@@ -463,13 +463,13 @@ fun DetailRow(
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.sp,
-                color = Color.White.copy(alpha = 0.4f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
             )
             Text(
                 text = value,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Medium,
-                color = Color.White
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
     }

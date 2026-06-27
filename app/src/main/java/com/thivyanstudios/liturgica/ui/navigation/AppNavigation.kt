@@ -20,7 +20,10 @@ import com.thivyanstudios.liturgica.ui.dashboard.DashboardScreen
 import com.thivyanstudios.liturgica.ui.dashboard.DashboardViewModel
 import com.thivyanstudios.liturgica.ui.details.EventDetailsScreen
 import com.thivyanstudios.liturgica.ui.rosary.RosaryScreen
+import com.thivyanstudios.liturgica.ui.settings.SettingsScreen
 import com.thivyanstudios.liturgica.ui.starred.StarredEventsScreen
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 
 /**
  * Provides the mapping between [NavKey] and [NavEntry] for the application.
@@ -54,6 +57,9 @@ object AppNavigation {
                         },
                         onNavigateToRosary = {
                             backStack.add(Destination.Rosary)
+                        },
+                        onNavigateToSettings = {
+                            backStack.add(Destination.Settings)
                         },
                         sharedTransitionScope = sharedTransitionScope,
                         animatedVisibilityScope = animatedVisibilityScope
@@ -98,6 +104,19 @@ object AppNavigation {
                     metadata = ListDetailSceneStrategy.listPane()
                 ) {
                     RosaryScreen(onBack = { backStack.pop() })
+                }
+            }
+            is Destination.Settings -> {
+                NavEntry(
+                    key = key,
+                    metadata = ListDetailSceneStrategy.listPane()
+                ) {
+                    val icsUrl by dashboardViewModel.icsUrl.collectAsState()
+                    SettingsScreen(
+                        currentUrl = icsUrl ?: "",
+                        onBack = { backStack.pop() },
+                        onSaveUrl = { dashboardViewModel.saveAndRefreshUrl(it) }
+                    )
                 }
             }
             else -> error("Unknown key: $key")

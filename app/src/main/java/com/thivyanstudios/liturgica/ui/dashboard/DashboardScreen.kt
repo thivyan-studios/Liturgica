@@ -50,16 +50,15 @@ fun DashboardScreen(
     onNavigateToDetails: (String) -> Unit,
     onNavigateToStarred: () -> Unit,
     onNavigateToRosary: () -> Unit,
+    onNavigateToSettings: () -> Unit,
     sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
+    animatedVisibilityScope: AnimatedVisibilityScope,
 ) {
     val events = viewModel.dailyEvents.collectAsLazyPagingItems()
     val searchResults = viewModel.searchResults.collectAsLazyPagingItems()
     val searchQuery by viewModel.searchQuery.collectAsState()
-    val icsUrl by viewModel.icsUrl.collectAsState()
     val uiState by viewModel.uiState.collectAsState()
 
-    var showUrlDialog by remember { mutableStateOf(false) }
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
@@ -96,7 +95,7 @@ fun DashboardScreen(
                     
                     Spacer(modifier = Modifier.height(16.dp))
                     
-                    SearchBar(
+                    LiturgicaSearchBar(
                         query = searchQuery,
                         onQueryChange = { viewModel.updateSearchQuery(it) }
                     )
@@ -114,7 +113,7 @@ fun DashboardScreen(
                             IconButton(onClick = onNavigateToStarred) {
                                 Icon(Icons.Rounded.Star, contentDescription = stringResource(R.string.title_starred))
                             }
-                            IconButton(onClick = { showUrlDialog = true }) {
+                            IconButton(onClick = onNavigateToSettings) {
                                 Icon(Icons.Rounded.Settings, contentDescription = "Settings")
                             }
                         }
@@ -143,8 +142,8 @@ fun DashboardScreen(
                             animatedVisibilityScope = animatedVisibilityScope,
                             contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp)
                         )
-                    } else if (events.itemCount == 0 && uiState is DashboardUiState.Idle) {
-                        EmptyState(onConfigureClick = { showUrlDialog = true })
+                    } else if ((events.itemCount == 0 && uiState is DashboardUiState.Idle)) {
+                        EmptyState(onConfigureClick = onNavigateToSettings)
                     } else {
                         DashboardContent(
                             events = events,
@@ -201,7 +200,7 @@ fun DashboardScreen(
                             IconButton(onClick = onNavigateToStarred) {
                                 Icon(Icons.Rounded.Star, contentDescription = stringResource(R.string.title_starred))
                             }
-                            IconButton(onClick = { showUrlDialog = true }) {
+                            IconButton(onClick = onNavigateToSettings) {
                                 Icon(Icons.Rounded.Settings, contentDescription = "Settings")
                             }
                         }
@@ -212,7 +211,7 @@ fun DashboardScreen(
                     }
                 }
 
-                SearchBar(
+                LiturgicaSearchBar(
                     query = searchQuery,
                     onQueryChange = { viewModel.updateSearchQuery(it) },
                     modifier = Modifier
@@ -229,8 +228,8 @@ fun DashboardScreen(
                             animatedVisibilityScope = animatedVisibilityScope,
                             contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp)
                         )
-                    } else if (events.itemCount == 0 && uiState is DashboardUiState.Idle) {
-                        EmptyState(onConfigureClick = { showUrlDialog = true })
+                    } else if ((events.itemCount == 0 && uiState is DashboardUiState.Idle)) {
+                        EmptyState(onConfigureClick = onNavigateToSettings)
                     } else {
                         DashboardContent(
                             events = events,
@@ -251,17 +250,6 @@ fun DashboardScreen(
                 }
             }
         }
-    }
-
-    if (showUrlDialog) {
-        IcsUrlDialog(
-            currentUrl = icsUrl ?: "",
-            onDismiss = { showUrlDialog = false },
-            onSave = {
-                viewModel.saveAndRefreshUrl(it)
-                showUrlDialog = false
-            }
-        )
     }
 }
 
@@ -326,7 +314,7 @@ fun DashboardContent(
     onEventClick: (String) -> Unit,
     onStarClick: (LiturgicalEvent) -> Unit,
     sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
+    animatedVisibilityScope: AnimatedVisibilityScope,
 ) {
     Column(
         modifier = Modifier.fillMaxSize()
@@ -401,7 +389,7 @@ fun HeroCard(
     onClick: () -> Unit,
     onStarClick: () -> Unit,
     sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
+    animatedVisibilityScope: AnimatedVisibilityScope,
 ) {
     val date = remember(event.startDateTimestamp) {
         val instant = Instant.ofEpochMilli(event.startDateTimestamp)
@@ -416,7 +404,7 @@ fun HeroCard(
         onClick = onClick,
         shape = RoundedCornerShape(32.dp),
         colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
         ),
         modifier = Modifier
             .padding(horizontal = 24.dp)
@@ -431,8 +419,8 @@ fun HeroCard(
                     .background(
                         Brush.linearGradient(
                             listOf(
-                                Color(0xFF1A1C1E),
-                                Color(0xFF2D2F31)
+                                MaterialTheme.colorScheme.surfaceVariant,
+                                MaterialTheme.colorScheme.surface
                             )
                         )
                     )
@@ -468,7 +456,7 @@ fun HeroCard(
                     )
             )
 
-            val headerContentColor = Color.White
+            val headerContentColor = MaterialTheme.colorScheme.onSurfaceVariant
 
             Column(
                 modifier = Modifier
@@ -559,9 +547,9 @@ fun HeroCard(
                         val fast = event.getFastingRequirement()
                         if (fast != null) {
                             Surface(
-                                color = Color.White.copy(alpha = 0.2f),
+                                color = headerContentColor.copy(alpha = 0.1f),
                                 shape = RoundedCornerShape(12.dp),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.4f))
+                                border = androidx.compose.foundation.BorderStroke(1.dp, headerContentColor.copy(alpha = 0.2f))
                             ) {
                                 Text(
                                     text = fast.uppercase(),
@@ -592,7 +580,7 @@ fun HeroCard(
  * Custom search bar component.
  */
 @Composable
-fun SearchBar(
+fun LiturgicaSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -640,43 +628,14 @@ fun SearchBar(
             }
             if (query.isNotEmpty()) {
                 IconButton(onClick = { onQueryChange("") }) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Clear", tint = Color.White)
+                    Icon(Icons.Rounded.Close, contentDescription = "Clear", tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
             Icon(
                 Icons.Rounded.Mic,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.6f)
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
             )
         }
     }
-}
-
-/**
- * Dialog for configuring the ICS URL.
- */
-@Composable
-fun IcsUrlDialog(currentUrl: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
-    var url by remember { mutableStateOf(currentUrl) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.dialog_ics_title)) },
-        text = {
-            Column {
-                Text(stringResource(R.string.dialog_ics_message))
-                Spacer(modifier = Modifier.height(16.dp))
-                OutlinedTextField(
-                    value = url,
-                    onValueChange = { url = it },
-                    label = { Text(stringResource(R.string.dialog_ics_label)) },
-                    placeholder = { Text(stringResource(R.string.dialog_ics_placeholder)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    singleLine = true
-                )
-            }
-        },
-        confirmButton = { Button(onClick = { onSave(url) }) { Text(stringResource(R.string.action_save_sync)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } }
-    )
 }
